@@ -15,7 +15,10 @@ pub struct ConfigFile {
 
 impl ConfigFile {
     pub fn path() -> PathBuf {
-        let base = dirs::config_dir().expect("no config dir");
+        let base = dirs::config_dir().unwrap_or_else(|| {
+            log::warn!("no config dir found; using fallback");
+            std::path::PathBuf::from(".")
+        });
         base.join("chat-buddy").join("config.toml")
     }
 

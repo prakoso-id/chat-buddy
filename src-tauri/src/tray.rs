@@ -13,7 +13,14 @@ pub fn build_tray<R: Runtime>(app: &tauri::App<R>) -> Result<(), Box<dyn std::er
     let menu = Menu::with_items(app, &[&show, &hide, &sep, &quit])?;
 
     let _tray = TrayIconBuilder::with_id("tray")
-        .icon(app.default_window_icon().unwrap().clone())
+        .icon(
+            app.default_window_icon()
+                .cloned()
+                .unwrap_or_else(|| {
+                    log::warn!("no default window icon found; using placeholder");
+                    tauri::image::Image::new()
+                }),
+        )
         .menu(&menu)
         .show_menu_on_left_click(true)
         .on_menu_event(move |app, event| match event.id.as_ref() {

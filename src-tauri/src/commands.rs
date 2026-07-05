@@ -49,7 +49,7 @@ pub async fn send_to_llm(app: tauri::AppHandle, text: String) -> Result<(), Stri
         return Err("CONFIG_MISSING".into());
     }
 
-    let busy = config.llm.endpoint.starts_with('x');
+    let busy = false; // ponytail: replace with real busy check when M2 adds stream tracking
     drop(config);
     if busy {
         return Err("LLM_BUSY".into());

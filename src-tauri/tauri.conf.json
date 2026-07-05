@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "identifier": "com.prakosoid.chat-buddy",
   "build": {
-    "beforeDevCommand": "",
-    "beforeBuildCommand": "",
+    "beforeDevCommand": "cd .. && npm run dev",
+    "beforeBuildCommand": "cd .. && npm run build",
     "frontendDist": "../dist",
     "devUrl": "http://localhost:1420"
   },
@@ -23,8 +23,7 @@
       "csp": null,
       "pattern": {
         "use": "brownfield"
-      },
-      "capabilities": []
+      }
     }
   },
   "bundle": {
